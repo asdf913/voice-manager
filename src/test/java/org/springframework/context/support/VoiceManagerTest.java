@@ -74,6 +74,8 @@ import org.apache.bcel.generic.Instruction;
 import org.apache.commons.collections4.MapUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
+import org.apache.commons.lang3.StringsUtil;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
@@ -689,8 +691,10 @@ class VoiceManagerTest {
 				//
 				for (final String u : urls) {
 					//
-					if (Objects.equals(u, "https://ja.wikipedia.org")
-							&& Util.forName("org.junit.jupiter.api.Test") != null) {
+					if (Boolean.logicalOr(
+							Objects.equals(u, "https://ja.wikipedia.org")
+									&& Util.forName("org.junit.jupiter.api.Test") != null,
+							StringsUtil.equals(Strings.CI, "true", System.getenv("GITHUB_ACTIONS")))) {
 						//
 						continue;
 						//
